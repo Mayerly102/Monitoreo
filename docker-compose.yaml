@@ -1,0 +1,42 @@
+services:
+  # 1. Base de datos PostgreSQL
+  postgres-server:
+    image: postgres:16-alpine
+    container_name: monitoreo-postgres
+    environment:
+      - POSTGRES_USER=Monitor
+      - POSTGRES_PASSWORD=C@r34dm1n!*2026
+      - POSTGRES_DB=Monitoreo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # 2. Servidor API en Node.js
+  mi-servidor-api:
+    image: node:26-slim
+    container_name: mi-servidor-api
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: node server.js
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres-server
+
+  # 3. Tu propio Tablero Visual en React (Reemplaza a Grafana)
+  mi-tablero-web:
+    image: node:26-slim
+    container_name: mi-tablero-web
+    volumes:
+      - ./tablero-monitoreo:/app
+    working_dir: /app
+    command: npm run dev -- --host
+    ports:
+      - "5173:5173"
+    depends_on:
+      - mi-servidor-api
+
+volumes:
+  pgdata:
