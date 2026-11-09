@@ -25,7 +25,7 @@ services:
     depends_on:
       - postgres-server
 
-  # 3. Tu propio Tablero Visual en React (Reemplaza a Grafana)
+  # 3.Tablero Visual en React 
   mi-tablero-web:
     image: node:26-slim
     container_name: mi-tablero-web
