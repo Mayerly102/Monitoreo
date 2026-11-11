@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './Dashboard.css';
+import Usuarios from './Usuarios.jsx';
 
 export default function Dashboard({ usuario, onLogout }) {
   const [moduloActivo, setModuloActivo] = useState('dashboards');
@@ -54,13 +55,18 @@ export default function Dashboard({ usuario, onLogout }) {
           <span className="system-status">● Sistema Operativo</span>
         </header>
 
-        <div className="content-area">
-          <div className="placeholder-card">
-            <h3>Vista activa: {moduloActivo.toUpperCase()}</h3>
-            <p>
-              Sesión iniciada como <strong>{usuario.email}</strong> con privilegios de <strong>{usuario.rol}</strong>.
-            </p>
-          </div>
+         <div className="content-area">
+          {/* 2. Renderizado condicional según el módulo seleccionado */}
+          {moduloActivo === 'accesos' && usuario.rol === 'superadmin' ? (
+            <Usuarios />
+          ) : (
+            <div className="placeholder-card">
+              <h3>Vista activa: {moduloActivo.toUpperCase()}</h3>
+              <p>
+                Sesión iniciada como <strong>{usuario.email}</strong> con privilegios de <strong>{usuario.rol}</strong>.
+              </p>
+            </div>
+            )}
         </div>
       </main>
     </div>
