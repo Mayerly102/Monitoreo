@@ -6,6 +6,14 @@ const PORT = 4000;
 
 app.use(express.json());
 
+// Configuración de CORS manual para permitir que tu React (puerto 5173) lea los datos
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "http://localhost:5173");
+    res.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+    next();
+});
+
+
 // Configuración de los datos de conexión a PostgreSQL
 const client = new Client({
     host: 'monitoreo-postgres', // Nombre del contenedor de la BD en la red de Docker
@@ -30,6 +38,20 @@ client.connect()
                 ram_usada NUMERIC(5,2) NOT NULL
             );
         `;
+        // tabla de usuarios dentro de la variable crearTablas
+        const crearTablas = `
+            -- (Tablas anteriores de servidores, metricas y alertas...)
+
+            -- 4. Nueva Tabla para el Módulo de Accesos
+            CREATE TABLE IF NOT EXISTS usuarios_sistema (
+                id SERIAL PRIMARY KEY,
+                nombre VARCHAR(100) NOT NULL,
+                correo VARCHAR(100) UNIQUE NOT NULL,
+                contrasena VARCHAR(255) NOT NULL,
+                rol VARCHAR(20) NOT NULL DEFAULT 'Usuario' -- 'SuperAdmin', 'Admin', 'Usuario'
+            );
+        `;
+
         await client.query(queryTabla);
         console.log("📊 Tabla 'metricas_sistema' verificada/creada con éxito.");
     })

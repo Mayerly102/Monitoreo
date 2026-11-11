@@ -1,0 +1,161 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #0f172a;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #1e293b;
+  border-right: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem 1.5rem 0.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.brand-icon {
+  font-size: 20px;
+}
+
+.brand-text {
+  color: #f8fafc;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex: 1;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.nav-button:hover {
+  background-color: rgba(51, 65, 85, 0.5);
+  color: #f8fafc;
+}
+
+.nav-button.active {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.user-box {
+  border-top: 1px solid #334155;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.user-name {
+  color: #f8fafc;
+  font-size: 0.85rem;
+}
+
+.role-badge {
+  background-color: #334155;
+  color: #38bdf8;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.logout-btn {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.25);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 64px;
+  background-color: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-title {
+  color: #f8fafc;
+  font-size: 1.25rem;
+  text-transform: capitalize;
+}
+
+.system-status {
+  color: #10b981;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.content-area {
+  padding: 2rem;
+  flex: 1;
+}
+
+.placeholder-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 2rem;
+}
+
+.placeholder-card h3 {
+  color: #f8fafc;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-card p {
+  color: #94a3b8;
+}
