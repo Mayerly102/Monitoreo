@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './Dashboard.css';
 import Usuarios from './Usuarios.jsx';
+import Monitoreo from './Monitoreo.jsx';
 
 export default function Dashboard({ usuario, onLogout }) {
   const [moduloActivo, setModuloActivo] = useState('dashboards');
@@ -14,6 +15,22 @@ export default function Dashboard({ usuario, onLogout }) {
   ];
 
   const menuPermitido = menuItems.filter((item) => item.roles.includes(usuario.rol));
+
+  const renderizarContenido = () => {
+    if (moduloActivo === 'accesos' && usuario.rol === 'superadmin') {
+      return <Usuarios />;
+    }
+    if (moduloActivo === 'dashboards' || moduloActivo === 'monitoring') {
+      return <Monitoreo />;
+    }
+    return (
+      <div className="placeholder-card">
+        <h3>Módulo: {moduloActivo.toUpperCase()}</h3>
+        <p>En construcción para el siguiente sprint del sistema.</p>
+      </div>
+    );
+  };
+
 
   return (
     <div className="dashboard-layout">
@@ -56,17 +73,18 @@ export default function Dashboard({ usuario, onLogout }) {
         </header>
 
          <div className="content-area">
-          {/* 2. Renderizado condicional según el módulo seleccionado */}
-          {moduloActivo === 'accesos' && usuario.rol === 'superadmin' ? (
+          {moduloActivo === 'accesos' && usuario?.rol === 'superadmin' ? (
             <Usuarios />
+          ) : moduloActivo === 'dashboards' || moduloActivo === 'monitoring' ? (
+            <Monitoreo />
           ) : (
             <div className="placeholder-card">
               <h3>Vista activa: {moduloActivo.toUpperCase()}</h3>
               <p>
-                Sesión iniciada como <strong>{usuario.email}</strong> con privilegios de <strong>{usuario.rol}</strong>.
+                Sesión iniciada como <strong>{usuario?.email}</strong> con privilegios de <strong>{usuario?.rol}</strong>.
               </p>
             </div>
-            )}
+          )}
         </div>
       </main>
     </div>

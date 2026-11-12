@@ -39,6 +39,7 @@ router.get('/roles', async (req, res) => {
   }
 });
 
+
 // 3. POST /api/usuarios -> Crear un nuevo usuario
 router.post('/', async (req, res) => {
   const { nombre, email, password, cargo, rol_id } = req.body;

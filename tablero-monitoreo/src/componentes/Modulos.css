@@ -1,0 +1,162 @@
+/* Contenedor base de cualquier módulo */
+.modulo-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modulo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.modulo-titulo {
+  color: #f8fafc;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.modulo-subtitulo {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+/* Tarjetas base */
+.panel-card {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+/* Botones estandarizados */
+.btn-primario {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primario:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-exito {
+  background-color: #10b981;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-exito:hover {
+  background-color: #059669;
+}
+
+/* Insignias de Severidad (Estilo NOC / Zabbix) */
+.badge-severidad {
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.sev-info {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.sev-advertencia {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.sev-critico {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Tabla estándar NOC */
+.tabla-contenedor {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.tabla-noc {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-noc th {
+  background-color: #0f172a;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid #334155;
+}
+
+.tabla-noc td {
+  padding: 0.95rem 1.25rem;
+  border-bottom: 1px solid #334155;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+}
+
+.tabla-noc tr:last-child td {
+  border-bottom: none;
+}
+
+/* Inputs y filtros en línea */
+.barra-filtros {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.campo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-filtro label {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.input-noc {
+  background-color: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 0.55rem 0.85rem;
+  color: #f8fafc;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.input-noc:focus {
+  border-color: #3b82f6;
+}
