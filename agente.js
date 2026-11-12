@@ -4,6 +4,8 @@ const axios = require('axios');
 // Dirección de tu Servidor API en Docker (usamos la IP especial de Docker para Windows)
 const API_URL = 'http://mi-servidor-api:4000/api/metricas';
 
+const TOKEN_AGENTE = 'TOKEN-HOST-01'; 
+
 
 
 async function capturarYEnviarMetricas() {
@@ -15,7 +17,8 @@ async function capturarYEnviarMetricas() {
             fecha: new Date().toISOString(),
             cpu_uso: cpu.currentLoad.toFixed(2),
             ram_total: (memoria.total / 1024 / 1024 / 1024).toFixed(2),
-            ram_usada: (memoria.active / 1024 / 1024 / 1024).toFixed(2)
+            ram_usada: (memoria.active / 1024 / 1024 / 1024).toFixed(2),
+            token_agente: TOKEN_AGENTE
         };
 
         // ENVIAR DATOS REALES AL SERVIDOR API
